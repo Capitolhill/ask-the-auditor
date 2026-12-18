@@ -1,0 +1,13 @@
+name: tests
+# Unit tests need no model, no network and no data: they cover the checks, tools,
+# retry logic and both model adapters (against fakes). The full evaluation needs
+# a local model and runs with `make eval` on a machine with Ollama.
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync
+      - run: uv run pytest -q
